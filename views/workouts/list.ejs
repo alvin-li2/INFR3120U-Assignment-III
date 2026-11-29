@@ -1,0 +1,53 @@
+<%- include ../partials/header.ejs %>
+    <%- include ../partials/main_nav.ejs %>
+        <!--Main content-->
+        <main class="container">
+            <div class="row">
+                <div class="offset-md-1 col-md-10">
+                    <h1>
+                        <%= title %>
+                    </h1>
+                    <br>
+                    <a href="/workout/add" class="btn btn-btn-primary role=button">
+                        <i class="fas fa-plus-circle"></i>Add a workout
+                    </a>
+                    <table class="table table-bordered table-striped table-hover">
+                        <!--Header Row-->
+                        <tr>
+                            <th class="text-center col-3">Excercise</th>
+                            <th class="text-center col-2">Reps</th>
+                            <th class="text-center col-2">Sets</th>
+                            <th class="text-center col-2">Weight LBs</th>
+                        </tr>
+                        <!--Columns-->
+                        <% for(let count=0;count<workoutInformation.length;count++) { %>
+                            <tr>
+                                <td class="text-center col-3">
+                                    <%= workoutInformation[count].Excercise %>
+                                </td>
+                                <td class="text-center col-2">
+                                    <%= workoutInformation[count].Reps %>
+                                </td>
+                                <td class="text-center col-2">
+                                    <%= workoutInformation[count].Sets %>
+                                </td>
+                                <td class="text-center col-2">
+                                    <%= workoutInformation[count].Weight %>
+                                </td>
+                                <td class="text-center col-1">
+                                    <a href="/workout/edit/<%= workoutInformation[count]._id %>"
+                                        class="btn btn-primary btn-sm">
+                                        <i class="fas fa-pencil-alt"></i>Edit</a>
+                                </td>
+                                <td class="text-center col-1">
+                                    <a href="/workout/delete/<%= workoutInformation[count]._id %>"
+                                        class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash-alt"></i>Delete</a>
+                                </td>
+                            </tr>
+                            <%} %>
+                    </table>
+                </div>
+            </div>
+        </main>
+        <%- include ../partials/footer.ejs %>
