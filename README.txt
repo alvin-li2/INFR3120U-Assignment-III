@@ -1,0 +1,1 @@
+AI was used in learning how to comment on EJS files. Specifically, google AI summary was used to learn how to create a comment on line 3 of index.ejs. 
